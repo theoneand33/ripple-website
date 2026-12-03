@@ -1,0 +1,12 @@
+/* Tailwind's theme and utilities only: the Liquid Glass components are styled with utilities, and
+   the page's base styles come from the kit's system.css, so Tailwind's preflight stays out.
+   Tailwind scans src/ only: index.html uses the kit's grid classes (start-7, span-6), and Tailwind
+   would otherwise generate its own start-7 (inset-inline-start) and shift those columns. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+/* The page is light-only (system.css has no dark palette), so the glass components' dark: styles
+   apply only under an explicit data-theme="dark", never from the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

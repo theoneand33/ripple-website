@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect id="tile" x="3.1" y="3.1" width="93.8" height="93.8" rx="22" fill="#2563EB"/>
+  <rect id="outer" x="16.4" y="29.7" width="67.1" height="40.6" rx="20.3" fill="none" stroke="#8AA8F2" stroke-width="3.1"/>
+  <rect id="middle" x="24.2" y="37.4" width="51.5" height="25.2" rx="12.6" fill="none" stroke="#FFFFFF" stroke-width="3.1"/>
+  <rect id="pill" x="30.4" y="43.7" width="39.1" height="12.5" rx="6.25" fill="#0B0B0B"/>
+</svg>

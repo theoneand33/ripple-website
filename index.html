@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sky" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ripple: a Dynamic Island for Windows, macOS and Linux</title>
+<meta name="description" content="Ripple puts a Dynamic Island-style bar at the top of your desktop for music, alerts, coding agents and 24 tabs. Free and open source.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ripple: a Dynamic Island for Windows, macOS and Linux">
+<meta property="og:description" content="A bar at the top of your screen for music, alerts, coding agents and 24 tabs.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- <link rel="canonical" href="https://[the project's domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #111111; --p-muted: #6b6b6b;
+  --p-accent: #1a4be0; --p-accent-ink: #ffffff; --p-action: #1a4be0; --p-action-ink: #ffffff;
+  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/counter-rolls/moment.js">
+</head>
+<body>
+<!-- type: software (a desktop app, site-kind software)
+     deal: hero centred, nav nav-centre, close close-word, footer footer-statement, rhythm surface-pairs,
+     buttons tonal (drawn by Liquid Glass UI, the brief's control kit), mark: the client's own logo,
+     palette white-link-blue (Ripple's own icon is this blue on white), type instrument, radius round,
+     ground sky (lit), grounds: none, effect: none (the hero window holds the app's own recording)
+     moments: counter-rolls, the figures row closing #live
+     Every screenshot and the hero recording were rendered from the Ripple binary itself (its headless scenes). -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img class="nav__logo-img" src="/media/logo.svg" alt="" width="28" height="28">Ripple</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#modes">Modes</a></div>
+      <div class="nav__item"><a class="nav__link" href="#tabs">Tabs</a></div>
+      <div class="nav__item"><a class="nav__link" href="#agents">Agents</a></div>
+      <div class="nav__item"><a class="nav__link" href="#plugins">Plugins</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
+    </nav>
+    <div class="nav__actions" data-island="nav-action"></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="https://github.com/theoneand33/Ripple/releases/tag/v0.9.9"><span>Ripple 0.9.9 is out</span><span class="muted">Read the release notes</span></a>
+        <h1 id="hero-h">A Dynamic Island for your desktop</h1>
+        <p class="hero__lead">Ripple sits at the top of your screen on Windows, macOS and Linux. It shows music, alerts and downloads, and opens into 24 tabs when you click it.</p>
+        <div class="btn-row" data-island="hero-actions"></div>
+      </div>
+      <div class="hero__window" role="img" aria-label="Ripple's Island opening from the now-playing pill into Large Mode, then working out a sum in Search">
+        <div class="ly-piece hero-film" aria-hidden="true">
+          <video class="hero-film__video" autoplay muted loop playsinline preload="auto" poster="/media/hero-poster.webp" width="1260" height="884">
+            <source src="/media/hero.webm" type="video/webm">
+            <source src="/media/hero.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="modes" aria-labelledby="modes-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 split-col">
+          <div class="section-head">
+            <h2 id="modes-h">The Island in three sizes. <span class="muted">It grows only when you reach for it.</span></h2>
+          </div>
+          <div data-island="modes-tabs"></div>
+          <div class="mode-panels" aria-live="polite">
+            <div id="mode-panel-quick"><p>The resting pill shows the time and weather, or the song that is playing with its title scrolling past.</p></div>
+            <div id="mode-panel-large" hidden><p>Click it and every tab opens. Arrow keys, the mouse wheel or Ctrl + 1 to 9 move between them.</p></div>
+            <div id="mode-panel-notch" hidden><p>On a MacBook the Island moves into the notch. Mini notch keeps that shape on any other display, pinned to its top edge.</p></div>
+          </div>
+        </div>
+        <div class="frame frame--split frame--fill frame--photo frame--desk span-6 start-7">
+          <img class="frame__img" id="mode-screen-quick" src="/media/shots/desk-quick.webp" srcset="/media/shots/desk-quick-640.webp 640w, /media/shots/desk-quick.webp 1256w" sizes="(max-width: 639px) 92vw, 640px" alt="The compact Island three ways: the time, a song playing with its title scrolling, and the battery charging at 80 percent" width="1256" height="1300" loading="lazy">
+          <img class="frame__img" id="mode-screen-large" src="/media/shots/desk-large.webp" srcset="/media/shots/desk-large-640.webp 640w, /media/shots/desk-large.webp 1256w" sizes="(max-width: 639px) 92vw, 640px" alt="Large Mode on the Overview tab: clock, calendar, the playing track and a quote, with the tab bar under it" width="1256" height="1300" hidden loading="lazy">
+          <img class="frame__img" id="mode-screen-notch" src="/media/shots/desk-notch.webp" srcset="/media/shots/desk-notch-640.webp 640w, /media/shots/desk-notch.webp 1256w" sizes="(max-width: 639px) 92vw, 640px" alt="The Island drawn into a MacBook notch at the top edge of the screen" width="1256" height="1300" hidden loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="tabs" aria-labelledby="tabs-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="tabs-h">24 tabs in Large Mode. <span class="muted">Reorder or hide any of them in Settings.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Searches apps, files and the web</h3>
+            <p>Type a sum and the answer comes first. Files come from Spotlight, Windows Search, LocalSearch or Baloo.</p>
+            <div class="panel panel--shot"><img class="shot shot--top" src="/media/shots/search-sum.webp" srcset="/media/shots/search-sum-640.webp 640w, /media/shots/search-sum.webp 1200w" sizes="(max-width: 639px) 92vw, 640px" alt="Search tab with the sum (12+30)*1.5 answered as 63" width="1200" height="703" loading="lazy"></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Keeps clipboard history</h3>
+            <p>Pin an item with the star to keep it.</p>
+            <div class="panel panel--shot"><img class="shot shot--top" src="/media/shots/clipboard-pinned.webp" srcset="/media/shots/clipboard-pinned-640.webp 640w, /media/shots/clipboard-pinned.webp 1200w" sizes="(max-width: 639px) 92vw, 640px" alt="Clipboard tab with a pinned link, an image and a command" width="1200" height="635" loading="lazy"></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <h3>Plans tasks with due dates</h3>
+          <p>Repeats daily, weekly or monthly.</p>
+          <div class="panel panel--shot"><img class="shot shot--top" src="/media/shots/tasks-due.webp" srcset="/media/shots/tasks-due-640.webp 640w, /media/shots/tasks-due.webp 1200w" sizes="(max-width: 639px) 92vw, 640px" alt="Tasks tab with three tasks, their due dates and priorities" width="1200" height="686" loading="lazy"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Keeps Markdown notes on the Island</h3>
+          <p>Syncs with Nextcloud Notes.</p>
+          <div class="panel panel--shot"><img class="shot shot--top" src="/media/shots/notes-markdown.webp" srcset="/media/shots/notes-markdown-640.webp 640w, /media/shots/notes-markdown.webp 1200w" sizes="(max-width: 639px) 92vw, 640px" alt="Notes tab with a release plan written in Markdown" width="1200" height="635" loading="lazy"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Tracks stocks from the Island</h3>
+          <p>Prices from Yahoo Finance.</p>
+          <div class="panel panel--shot"><img class="shot shot--top" src="/media/shots/stocks.webp" srcset="/media/shots/stocks-640.webp 640w, /media/shots/stocks.webp 1200w" sizes="(max-width: 639px) 92vw, 640px" alt="Stocks tab with a portfolio total, a chart and two accounts" width="1200" height="737" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="agents" style="--hm: 2" aria-labelledby="agents-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 split-col">
+          <div class="section-head">
+            <h2 id="agents-h">Answers coding agents from the Island</h2>
+            <p>Claude Code, Codex and OpenCode report through a hook. Allow a command or pick an answer without going back to the terminal.</p>
+          </div>
+          <ul class="facts">
+            <li>Shows each session as working, idle or waiting on you</li>
+            <li>Opens on this tab when a new request comes in</li>
+            <li>Leaves the question in the terminal while Ripple is closed</li>
+          </ul>
+          <p class="split-col__end"><a class="link" href="https://github.com/theoneand33/Ripple#connecting-coding-agents">Read the hook setup</a></p>
+        </div>
+        <div class="frame frame--split frame--fill frame--photo frame--desk span-6 start-7">
+          <img class="frame__img" src="/media/shots/desk-agents.webp" srcset="/media/shots/desk-agents-640.webp 640w, /media/shots/desk-agents.webp 1256w" sizes="(max-width: 639px) 92vw, 640px" alt="The compact Island during a call with a coding agent waiting beside it, above the Coding Agents tab: Claude Code asks to run cargo build with Deny and Allow, OpenCode asks which framework to use" width="1256" height="1300" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="limits" style="--hm: 2" aria-labelledby="limits-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="limits-h">Two Ripple tabs for coding with AI. <span class="muted">Plan limits and T3 Code threads.</span></h2>
+      </div>
+      <div class="grid fill">
+        <article class="card card--row card--open span-6">
+          <h3>Shows how much of each plan is used</h3>
+          <p>Claude Code, Codex, GitHub Copilot, OpenCode Go and Grok Build, with the time each one resets.</p>
+          <div class="panel panel--shot panel--white"><img class="shot shot--top" src="/media/shots/limits.webp" srcset="/media/shots/limits-640.webp 640w, /media/shots/limits.webp 1200w" sizes="(max-width: 639px) 92vw, 640px" alt="AI Limits tab with rings for the five-hour and weekly use of Claude Code, Codex and OpenCode Go" width="1200" height="635" loading="lazy"></div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Starts a T3 Code thread</h3>
+          <p>Pick a project on one of your T3 devices, the model and the worktree, then type the task.</p>
+          <div class="panel panel--shot panel--white"><img class="shot shot--top" src="/media/shots/t3-device.webp" srcset="/media/shots/t3-device-640.webp 640w, /media/shots/t3-device.webp 1200w" sizes="(max-width: 639px) 92vw, 640px" alt="T3 Code tab with the Laptop device, the Ripple project and Claude Opus picked" width="1200" height="608" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <section class="section" id="live" style="--hm: 2" aria-labelledby="live-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="live-h">Live activities in the compact Island</h2>
+        <p>Downloads, timers, calls and game invites show in the pill without opening anything.</p>
+      </div>
+      <div class="grid live-grid">
+        <article class="card card--row card--open span-6">
+          <h3>Raises an Island alert from any script</h3>
+          <div class="panel panel--pill panel--term">
+            <pre class="term"><code>$ ripple notify "Build passed"</code></pre>
+            <img src="/media/shots/pill-notify.webp" srcset="/media/shots/pill-notify-640.webp 640w, /media/shots/pill-notify.webp 704w" sizes="(max-width: 639px) 92vw, 640px" alt="Compact Island with a bell and the alert Build passed" width="704" height="160" loading="lazy">
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Shows downloads, timers and game matches</h3>
+          <div class="panel panel--pill panel--pills">
+            <img src="/media/shots/pill-download.webp" alt="Compact Island with a download ring at 42 percent" width="672" height="160" loading="lazy">
+            <img src="/media/shots/pill-pomodoro-live.webp" alt="Compact Island with a Pomodoro ring and 15:23 left" width="672" height="160" loading="lazy">
+            <img class="wide" src="/media/shots/pill-match.webp" srcset="/media/shots/pill-match-640.webp 640w, /media/shots/pill-match.webp 984w" sizes="(max-width: 639px) 92vw, 640px" alt="Compact Island in green saying Match found, with a Show button" width="984" height="160" loading="lazy">
+          </div>
+        </article>
+      </div>
+      <div class="grid numbers" data-moment="counter-rolls">
+        <div class="span-3"><p class="t-stat">24</p><p class="t-small muted">tabs in Large Mode, from Search to Habits</p></div>
+        <div class="span-3"><p class="t-stat">3</p><p class="t-small muted">desktop systems: Windows, macOS and Linux</p></div>
+        <div class="span-3"><p class="t-stat">5</p><p class="t-small muted">coding agents tracked in AI Limits</p></div>
+        <div class="span-3"><p class="t-stat">4</p><p class="t-small muted">model providers for the AI assistant</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="looks" style="--hm: 2" aria-labelledby="looks-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="looks-h">Island themes from SleekBlack to Win95</h2>
+        <p>Corners use iOS-style radii. On Linux, clicks pass through the empty space around the Island to the window under it.</p>
+      </div>
+      <div class="grid fill">
+        <div class="frame frame--fill frame--desk span-6"><img class="desk__large" src="/media/shots/overview.webp" srcset="/media/shots/overview-640.webp 640w, /media/shots/overview.webp 1200w" sizes="(max-width: 639px) 92vw, 640px" alt="Large Mode in the default black theme" width="1200" height="834" loading="lazy"></div>
+        <div class="frame frame--fill frame--desk span-6"><img class="desk__large" src="/media/shots/win95.webp" srcset="/media/shots/win95-640.webp 640w, /media/shots/win95.webp 1200w" sizes="(max-width: 639px) 92vw, 640px" alt="Large Mode in the grey Win95 theme" width="1200" height="834" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="section-head span-5"><h2 id="faq-h">Questions about Ripple</h2></div>
+        <div class="qa span-6 start-7">
+          <details class="qa__item"><summary><h3>What does Ripple cost?</h3></summary><p>Nothing. It is open source under the MIT licence, and every release is on GitHub.</p></details>
+          <details class="qa__item"><summary><h3>Which systems does Ripple run on?</h3></summary><p>Windows, macOS on Intel and Apple Silicon, and Linux as an AppImage or a tarball. On Wayland it runs through XWayland.</p></details>
+          <details class="qa__item"><summary><h3>Does Ripple's AI assistant need an account?</h3></summary><p>Groq and OpenRouter need an API key. Ollama and LM Studio run on your own computer and need none.</p></details>
+          <details class="qa__item"><summary><h3>Can Ripple hold alerts back during a game?</h3></summary><p>Quiet hours hold alerts between the times you set, or while an app is full screen. Low battery still shows.</p></details>
+          <details class="qa__item"><summary><h3>How does Ripple update?</h3></summary><p>Once a day Ripple checks GitHub and shows an alert when a newer release is out.</p></details>
+          <details class="qa__item"><summary><h3>Where does Ripple keep my settings?</h3></summary><p>In prefs.json in Ripple's folder. Settings, General exports every setting to a file and imports it back.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="plugins" aria-labelledby="plugins-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <div class="section-head">
+            <h2 id="plugins-h">Write your own Ripple panels in Lua</h2>
+            <p>Drop a .lua file in the plugins folder next to prefs.json. Ripple loads it the next time you open the Plugins tab.</p>
+          </div>
+          <div class="btn-row" data-island="plugins-action"></div>
+        </div>
+<pre class="code span-6 start-7"><code>return {
+  name = "Counter",
+  state = { n = 0 },
+  view = function(state)
+    return ui.row {
+      ui.text("Count: " .. state.n),
+      ui.button("+", function(s) s.n = s.n + 1 end),
+    }
+  end,
+}</code></pre>
+      </div>
+      <div class="frame frame--photo frame--desk frame--wide">
+        <img class="frame__img" src="/media/shots/desk-plugins.webp" srcset="/media/shots/desk-plugins-640.webp 640w, /media/shots/desk-plugins.webp 2560w" sizes="(max-width: 639px) 92vw, 1280px" alt="A plugin's live activity on the compact Island, a timer at 25:00, beside the Plugins tab running a to-do plugin" width="2560" height="980" loading="lazy">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Ripple for Windows, macOS and Linux</h2><p class="t-lead">Free and open source. Version 0.9.9 came out on 2 December 2026.</p></div>
+        <div data-island="close-action"></div>
+      </div>
+      <p class="close__word" aria-hidden="true">Ripple</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img class="nav__logo-img" src="/media/logo.svg" alt="" width="28" height="28" loading="lazy">Ripple</a>
+          <p class="footer__lede">An open-source Dynamic Island for Windows, macOS and Linux, written in Rust.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>App</h3><ul><li><a href="#modes">Modes</a></li><li><a href="#tabs">Tabs</a></li><li><a href="#live">Live activities</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Build</h3><ul><li><a href="#agents">Agents</a></li><li><a href="#plugins">Plugins</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/theoneand33/Ripple">Source code</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Ripple contributors, MIT licence</span>
+        <div class="socials"></div>
+        <span>Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/src/main.tsx"></script>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>

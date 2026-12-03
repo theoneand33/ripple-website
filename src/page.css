@@ -1,0 +1,105 @@
+/* Page CSS: only what sits inside a visual, and the logo image the kit's mark would draw. */
+
+/* The lit ground in neutral greys: the house style keeps colour flat (no coloured gradients), and the
+   desk colour matches the backdrop the app's own recording was rendered on. */
+html[data-ground="sky"] { --ground-bg: #e9ecf1; --ground-surface: #f5f6f8; --ground-ink: #111111; --ground-muted: #555b63; --ground-accent: #c9ced6; }
+
+.nav__logo-img { width: 28px; height: 28px; flex: none; }
+
+/* The hero window: Ripple's own recording, rendered by the app on a flat desk colour. */
+.hero-film { border-radius: var(--r-lg); overflow: clip; background: #e9ecf1; box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 24px 60px -24px rgb(17 24 39 / .28); }
+.hero-film__video { display: block; width: 100%; height: auto; }
+
+/* The desk frames: a flat desk colour with the Island's renders at the top edge, as on a screen. */
+.frame--desk { background: #e9ecf1; border: 0; align-items: flex-start; padding: clamp(16px, 3vw, 40px); }
+.frame--desk > .desk__large { width: 100%; height: auto; position: relative; }
+
+.mode-panels p { font-size: var(--t-lead); max-width: 36ch; }
+
+/* Feature cards: the tab's real screenshot rises from the panel's foot. */
+.panel--shot { --p-h: 300px; background: #e9ecf1; display: flex; justify-content: center; align-items: flex-start; overflow: clip; }
+.panel--white { background: #ffffff; }
+.panel--shot .shot { width: min(92%, 640px); height: auto; margin-top: clamp(16px, 2vw, 28px); }
+#tabs .span-4 .panel--shot .shot { width: 112%; max-width: none; }
+#limits .panel { --p-h: 340px; }
+
+/* Live activities: one compact pill centred on the desk colour. */
+.panel--pill { --p-h: 260px; background: #e9ecf1; display: grid; place-items: center; }
+.panel--pill img { width: min(84%, 300px); height: auto; }
+.panel--term { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--s-5); }
+.panel--term .term { margin: 0; padding: var(--s-3) var(--s-4); border-radius: 10px; background: #111111; color: #f2f2f2; font: 15px/1.4 var(--font-mono); }
+.panel--pills { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: var(--s-4); padding: var(--s-5); }
+.panel--pills img { width: min(40%, 230px); }
+.panel--pills img.wide { width: min(70%, 340px); }
+.live-grid { align-content: start; }
+
+.facts { list-style: none; padding: 0; margin: 0; display: grid; }
+.facts li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+
+.numbers { margin-top: var(--s-8); }
+.numbers .t-stat { font-size: clamp(48px, 5vw, 80px); line-height: 1; margin-bottom: var(--s-2); }
+
+.hero--centred .hero__lead { color: var(--ink); }
+.close__word { line-height: 1; padding-top: .04em; }
+
+
+.code { margin: 0; padding: var(--s-5); border-radius: var(--r-md); background: #111111; color: #f2f2f2; font: 14px/1.6 var(--font-mono); overflow: auto; }
+
+@media (max-width: 1023px) {
+  .panel--shot { --p-h: 260px; }
+}
+@media (max-width: 639px) {
+  .panel--shot { --p-h: 160px; }
+  #tabs .card > .panel--shot { --p-h: 176px; height: 176px; }
+  #tabs .card > p { display: none; }
+  .panel--pill { --p-h: 140px; }
+  .numbers .t-stat { font-size: 30px; }
+  .panel--shot .shot, #tabs .span-4 .panel--shot .shot { width: 100%; }
+  .code { white-space: pre-wrap; font-size: 13px; }
+}
+
+/* The glass segmented control's items are plain <button>s; Tailwind's preflight is off (system.css
+   owns the base), so clear the browser's own button border and fill here. */
+.mode-tabs button { border: 0; background: none; font-family: inherit; }
+
+/* On a phone the recording is shown larger, centred on the Island, its sides cut by the frame. */
+@media (max-width: 639px) {
+  .hero-film__video { width: 140%; max-width: none; margin-left: -20%; }
+}
+
+/* The desk frames hold one composed render each (Ripple's own screenshots on the desk colour). */
+.frame--desk.frame--photo > .frame__img { object-fit: contain; object-position: 50% 0; }
+.frame--desk.frame--photo > .frame__img[hidden] { display: none; }
+.frame--wide { --ratio: 25%; margin-top: var(--s-7); }
+.frame--wide > .frame__img { object-fit: cover; object-position: 50% 50%; }
+@media (max-width: 639px) { .frame--wide > .frame__img { object-fit: contain; } }
+@media (max-width: 639px) { .frame--wide { --ratio: 56%; } }
+
+/* The tabs bento keeps its rows from 640 to 1279 (two up, then three up): stacked one card a row it
+   ran three and a half screens on a tablet. The panels hold screenshots, so narrow ones still read. */
+@media (min-width: 640px) and (max-width: 1279px) {
+  #tabs .grid > .card.span-6 { grid-column: auto / span 6; }
+  #tabs .grid > .card.span-4 { grid-column: auto / span 4; }
+  #tabs .panel--shot { --p-h: 220px; }
+  #tabs .span-4 .panel--shot .shot { width: 100%; }
+}
+
+/* On a phone a desk frame keeps its render's own shape (1256 x 1300) instead of stretching to the
+   rest of a two-screen section, which left most of it as bare desk colour. */
+@media (max-width: 639px) {
+  .grid.fill > .frame--desk.frame--fill { flex: none; --ratio: 103.5%; }
+}
+
+/* Questions start collapsed: native <details>, so it works without JS. The kit's .faq keeps every
+   answer open (and system.js forces [open]), so this list uses its own class. */
+.qa > .qa__item { border-bottom: 1px solid var(--line); }
+.qa summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding: var(--s-5) 0; cursor: pointer; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary h3 { margin: 0; font: 500 var(--t-lead)/1.4 var(--font-text); letter-spacing: 0; }
+.qa summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .2s ease; }
+.qa__item[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.qa summary:focus-visible { outline: 2px solid var(--accent, #1a4be0); outline-offset: 4px; border-radius: 4px; }
+.qa__item > p { margin: 0; padding-bottom: var(--s-5); color: var(--ink); max-width: 64ch; }
+.qa > .qa__item:first-child > summary { padding-top: 0; }
+@media (max-width: 639px) { .qa summary { padding: var(--s-4) 0; } .qa__item > p { padding-bottom: var(--s-4); } }
+@media (prefers-reduced-motion: reduce) { .qa summary::after { transition: none; } }
