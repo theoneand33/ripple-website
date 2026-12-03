@@ -1526,6 +1526,30 @@ function createEngine(): GlassEngine | null {
   gl.enableVertexAttribArray(attr)
   gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0)
 
+  // Warm-up: the GPU builds the program's pipeline on its first draw, and again on the first draw
+  // after a picture is read back from the canvas. Reading a view's picture waits for that build,
+  // which takes a second or more where WebGL runs without a GPU, on the page's main thread. So
+  // two rounds of draw-then-read are run first, each read only once a fence says the GPU is done
+  // (asking a fence never waits); no glass is drawn until then, and the CSS look shows meanwhile.
+  let warm = false
+  const scratch = document.createElement('canvas').getContext('2d')
+  const warmUp = (rounds: number) => {
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)
+    gl.flush()
+    const poll = () => {
+      if (gl.isContextLost()) return
+      if (fence && gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED) return void requestAnimationFrame(poll)
+      gl.deleteSync(fence)
+      scratch?.drawImage(glCanvas, 0, 0, 1, 1)
+      if (rounds > 1) return warmUp(rounds - 1)
+      warm = true
+      invalidateAll()
+    }
+    requestAnimationFrame(poll)
+  }
+  warmUp(2)
+
   // Shared canvases for textured lenses: what lies beneath, and what rides on top.
   // Each view keeps its own pair of textures, so a frame that only moves the light re-uses them.
   const layer = () => {
@@ -2546,6 +2570,12 @@ function createEngine(): GlassEngine | null {
   let coasting = false
   let coastedAt = 0
   const coast = (now: number) => {
+    // Drawing has started again (the warm-up is done): the engine's frames step the motion now.
+    if (warm && !dead) {
+      coasting = false
+      coastedAt = 0
+      return
+    }
     const dt = coastedAt ? Math.min((now - coastedAt) / 1000, 1 / 30) : 1 / 60
     coastedAt = now
     coasting = stepDrivers(dt)
@@ -2563,6 +2593,8 @@ function createEngine(): GlassEngine | null {
   const frame = (now: number) => {
     raf = 0
     if (dead) return
+    // Until the warm-up is done the glass is not drawn, but what moves the hosts goes on.
+    if (!warm) return startCoast()
     const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60
     last = now
     const still = reduced.matches
