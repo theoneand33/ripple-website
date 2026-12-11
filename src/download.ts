@@ -32,8 +32,12 @@ function pick(release: Release, platform: Platform): Download | null {
   const version = release.tag_name.replace(/^v/, "");
   const all = { label: "Other systems", url: ALL_DOWNLOADS_URL };
   if (platform === "windows") {
-    const url = asset(release, /Windows.*\.zip$/i);
-    return url ? { platform, version, url, others: [all] } : null;
+    // From 0.12.0 releases carry the installer (Ripple-Windows-Setup-v<version>.exe); older ones
+    // only the zip. The installer leads when it's there, with the zip offered beside it.
+    const setup = asset(release, /Windows-Setup.*\.exe$/i) ?? asset(release, /Windows.*\.exe$/i);
+    const zip = asset(release, /Windows.*\.zip$/i);
+    if (setup) return { platform, version, url: setup, others: [...(zip ? [{ label: "Portable zip", url: zip }] : []), all] };
+    return zip ? { platform, version, url: zip, others: [all] } : null;
   }
   if (platform === "mac") {
     const url = asset(release, /macOS-arm64.*\.dmg$/i);
