@@ -1,0 +1,11 @@
+{
+  "name": "ripple-website",
+  "compatibility_date": "2026-12-11",
+  // The site is static: Cloudflare serves the Vite build output as is.
+  "assets": {
+    "directory": "./dist"
+  },
+  // Turns on preview deployments for branches and pull requests.
+  // The site has no variables or bindings, so previews need nothing else.
+  "previews": {}
+}
