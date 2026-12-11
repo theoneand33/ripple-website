@@ -7,6 +7,7 @@ import "./page.css";
 import { DownloadButton, CodeButton, PluginApiButton } from "./actions";
 import { ModeTabs } from "./mode-tabs";
 import { showLatestRelease } from "./release";
+import { showDownloadAlternatives } from "./download";
 
 // The page is static HTML (index.html) so the kit's scripts, the checker and no-JS readers see every
 // word. React mounts only the Liquid Glass controls into their slots. flushSync renders them before
@@ -32,3 +33,4 @@ for (const slot of document.querySelectorAll<HTMLElement>("[data-island]")) {
 
 // Offline or rate-limited: the version index.html ships with stays, so log and move on.
 showLatestRelease().catch((err) => console.warn("Latest release check failed:", err));
+showDownloadAlternatives().catch((err) => console.warn("Download lookup failed:", err));

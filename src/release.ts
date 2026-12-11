@@ -3,12 +3,22 @@
 // still see a real version; this only replaces it when GitHub reports a newer one.
 const LATEST_RELEASE_API = "https://api.github.com/repos/theoneand33/Ripple/releases/latest";
 
-type Release = { tag_name: string; html_url: string; published_at: string };
+type Asset = { name: string; browser_download_url: string };
+export type Release = { tag_name: string; html_url: string; published_at: string; assets: Asset[] };
+
+let latest: Promise<Release> | undefined;
+
+// One request for the page: the version line and the Download buttons both read it.
+export function latestRelease() {
+  latest ??= fetch(LATEST_RELEASE_API, { headers: { Accept: "application/vnd.github+json" } }).then((res) => {
+    if (!res.ok) throw new Error(`GitHub releases API answered ${res.status}`);
+    return res.json() as Promise<Release>;
+  });
+  return latest;
+}
 
 export async function showLatestRelease() {
-  const res = await fetch(LATEST_RELEASE_API, { headers: { Accept: "application/vnd.github+json" } });
-  if (!res.ok) throw new Error(`GitHub releases API answered ${res.status}`);
-  const release: Release = await res.json();
+  const release = await latestRelease();
 
   const version = release.tag_name.replace(/^v/, "");
   const published = new Date(release.published_at);
